@@ -1,0 +1,39 @@
+name: Atualizar leilões
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # a cada 6 horas
+  workflow_dispatch:          # botão "Atualizar agora" na app
+  push:
+    paths: ["sites.json"]     # quando adiciona/remove um site
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  ler-sites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar navegador
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Ler os sites
+        run: node scraper/rodar.js
+      - name: Guardar resultados
+        run: |
+          git config user.name "leiloes-bot"
+          git config user.email "leiloes-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Leilões atualizados"
+          git pull --rebase --autostash || true
+          git push

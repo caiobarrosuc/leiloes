@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leilões</title>
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔨</text></svg>">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1c1c1a;--mut:#6b6a65;--line:#e3e0d9;--pri:#0f3d3e;--pri2:#e8f0ef;--ok:#1f7a4d;--warn:#b45309;--bad:#b42318;--gold:#c99a2e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:10px 14px calc(0px);padding-top:max(10px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:19px;margin:0;flex:1}
+.top small{opacity:.75;font-size:12px}
+nav{display:flex;gap:4px;margin-top:8px}
+nav button{flex:1;background:none;border:0;color:#cfe0de;padding:9px 4px;font-size:14px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:#fff;border-bottom-color:var(--gold);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:12px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:14px;cursor:pointer}
+.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.sm{padding:5px 9px;font-size:13px}
+.icon{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:7px 10px;font-size:14px;cursor:pointer}
+/* filtros */
+.filtros{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.busca{display:flex;gap:8px}
+.busca input{flex:1}
+input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);min-width:0}
+.grid-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.grid-f label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mais-f{display:none}
+.filtros.aberto .mais-f{display:grid}
+.resumo{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px;color:var(--mut);font-size:13px;gap:8px;flex-wrap:wrap}
+/* lotes */
+.lotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.lote{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.foto{height:150px;background:#e9e6df center/cover no-repeat;position:relative}
+.foto .sem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.35}
+.tag{position:absolute;left:8px;top:8px;background:rgba(15,61,62,.9);color:#fff;font-size:12px;padding:3px 8px;border-radius:99px}
+.desc{position:absolute;right:8px;top:8px;background:var(--gold);color:#1c1c1a;font-weight:700;font-size:12px;padding:3px 8px;border-radius:99px}
+.fav{position:absolute;right:8px;bottom:8px;background:#fff;border:0;border-radius:99px;width:34px;height:34px;font-size:17px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.corpo{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tit{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.preco{font-size:19px;font-weight:700;color:var(--pri)}
+.preco s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.quando.perto{color:var(--bad);font-weight:600}
+.rodape{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);gap:8px}
+.rodape a{color:var(--pri);font-weight:600;text-decoration:none;white-space:nowrap}
+.vazio{text-align:center;color:var(--mut);padding:40px 10px}
+/* sites */
+.site{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.site .info{flex:1;min-width:0}
+.site .nome{font-weight:600}
+.site .url{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:12px;margin-top:2px}
+.st.ok{color:var(--ok)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad)}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.caixa h3{margin:0 0 10px;font-size:16px}
+.linha{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.linha>*{flex:1 1 180px}
+.nota{font-size:13px;color:var(--mut)}
+.msg{padding:9px 12px;border-radius:9px;font-size:14px;margin-top:8px;display:none}
+.msg.ok{display:block;background:#e7f5ec;color:var(--ok)}.msg.bad{display:block;background:#fdecea;color:var(--bad)}
+.grupo{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:16px 2px 8px}
+.esc{display:none}
+@media (max-width:600px){.foto{height:170px}.lotes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>🔨 Leilões</h1>
+    <small id="atualizado"></small>
+    <button class="icon" id="bt-atualizar" title="Pedir nova leitura dos sites">↻</button>
+  </div>
+  <nav>
+    <button data-aba="lotes" class="on">Lotes</button>
+    <button data-aba="favoritos">⭐ Favoritos</button>
+    <button data-aba="sites">Sites</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ABA LOTES / FAVORITOS -->
+  <section id="aba-lotes">
+    <div class="filtros" id="filtros">
+      <div class="busca">
+        <input id="f-texto" type="search" placeholder="Procurar (ex.: Salvador, apartamento, Hilux…)">
+        <button class="btn" id="bt-mais">Filtros ▾</button>
+      </div>
+      <div class="chips" id="chips-cat"></div>
+      <div class="chips" id="chips-data">
+        <button class="chip" data-dias="">Qualquer data</button>
+        <button class="chip" data-dias="0">Hoje</button>
+        <button class="chip" data-dias="7">7 dias</button>
+        <button class="chip" data-dias="30">30 dias</button>
+      </div>
+      <div class="grid-f mais-f">
+        <label>Tipo<select id="f-tipo"></select></label>
+        <label>Estado<select id="f-uf"></select></label>
+        <label>Cidade<select id="f-cidade"></select></label>
+        <label>Data de<input id="f-de" type="date"></label>
+        <label>Data até<input id="f-ate" type="date"></label>
+        <label>Valor mín. (R$)<input id="f-min" type="number" inputmode="numeric" min="0" step="1000"></label>
+        <label>Valor máx. (R$)<input id="f-max" type="number" inputmode="numeric" min="0" step="1000"></label>
+        <label>Desconto mín. (%)<input id="f-desc" type="number" inputmode="numeric" min="0" max="99"></label>
+        <label>Modalidade<select id="f-mod"><option value="">Todas</option><option>Judicial</option><option>Extrajudicial</option><option>Venda direta</option></select></label>
+        <label>Site<select id="f-site"></select></label>
+        <label>Ordenar<select id="f-ordem">
+          <option value="data">Data mais próxima</option>
+          <option value="menor">Menor valor</option>
+          <option value="maior">Maior valor</option>
+          <option value="desconto">Maior desconto</option>
+        </select></label>
+        <label>&nbsp;<button class="btn" id="bt-limpar">Limpar filtros</button></label>
+      </div>
+    </div>
+    <div class="resumo"><span id="contagem">A carregar…</span></div>
+    <div class="lotes" id="lista"></div>
+    <div style="text-align:center;margin:16px"><button class="btn" id="bt-vermais" style="display:none">Ver mais</button></div>
+  </section>
+
+  <!-- ABA SITES -->
+  <section id="aba-sites" class="esc">
+    <div class="caixa">
+      <h3>Adicionar site</h3>
+      <div class="linha">
+        <input id="n-nome" placeholder="Nome (ex.: Leiloeiro Fulano)">
+        <input id="n-url" type="url" placeholder="Link da página com a lista de lotes">
+      </div>
+      <div class="linha">
+        <select id="n-uf"><option value="">Estado do leiloeiro (opcional)</option></select>
+        <button class="btn pri" id="bt-adicionar">Adicionar</button>
+      </div>
+      <p class="nota">Dica: cole o link da página onde aparecem os lotes (ex.: a lista de imóveis da Bahia), não só a página inicial. Se a página tiver várias páginas com <b>?pag=2</b> no link, troque o número por <b>{pag}</b>.</p>
+      <div class="msg" id="msg-sites"></div>
+    </div>
+    <div id="lista-sites"></div>
+
+    <div class="caixa" id="caixa-github">
+      <h3>Ligação ao GitHub</h3>
+      <p class="nota">Só é preciso uma vez, neste aparelho, para poder adicionar/remover sites e usar o botão ↻. A chave fica guardada só neste navegador.</p>
+      <div class="linha">
+        <input id="g-repo" placeholder="utilizador/repositório">
+        <input id="g-token" type="password" placeholder="Chave (token) do GitHub">
+        <button class="btn" id="bt-guardar-gh">Guardar</button>
+      </div>
+      <div class="msg" id="msg-gh"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+const $ = (s) => document.querySelector(s);
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const ler = (k, p) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : p; } catch { return p; } };
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = (v) => v == null ? '' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: v >= 1000 ? 0 : 2 });
+const semAc = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+let LOTES = [], ESTADO = { sites: [] }, SITES = [], ABA = 'lotes', MOSTRAR = 60;
+let FAV = ler('favoritos', {});
+const PADRAO = { texto: '', cat: '', tipo: '', uf: 'BA', cidade: '', de: '', ate: '', min: '', max: '', desc: '', mod: '', site: '', ordem: 'data', dias: '' };
+let F = Object.assign({}, PADRAO, ler('filtros', {}));
+
+// ---------- dados ----------
+async function carregar() {
+  const t = Date.now();
+  const [d, e, s] = await Promise.all([
+    fetch('data/leiloes.json?' + t).then(r => r.json()).catch(() => ({ lotes: [] })),
+    fetch('data/estado.json?' + t).then(r => r.json()).catch(() => ({ sites: [] })),
+    fetch('sites.json?' + t).then(r => r.json()).catch(() => []),
+  ]);
+  LOTES = d.lotes || []; ESTADO = e; SITES = s;
+  $('#atualizado').textContent = d.atualizado ? 'atualizado ' + quandoFoi(d.atualizado) : 'ainda sem dados';
+  montarFiltros(); desenhar(); desenharSites();
+}
+function quandoFoi(iso) {
+  const min = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (min < 60) return `há ${min} min`;
+  if (min < 1440) return `há ${Math.round(min / 60)} h`;
+  return new Date(iso).toLocaleDateString('pt-BR');
+}
+
+// ---------- filtros ----------
+function opcoes(sel, valores, todos, atual) {
+  sel.innerHTML = `<option value="">${todos}</option>` + valores.map(v => `<option${v === atual ? ' selected' : ''}>${esc(v)}</option>`).join('');
+}
+function montarFiltros() {
+  const conta = (k) => LOTES.reduce((a, l) => (l[k] && (a[l[k]] = (a[l[k]] || 0) + 1), a), {});
+  const cats = conta('categoria');
+  $('#chips-cat').innerHTML = [['', 'Tudo']].concat(['Imóveis', 'Veículos', 'Outros'].map(c => [c, `${c} (${cats[c] || 0})`]))
+    .map(([v, t]) => `<button class="chip${F.cat === v ? ' on' : ''}" data-cat="${v}">${t}</button>`).join('');
+  const tipos = [...new Set(LOTES.filter(l => !F.cat || l.categoria === F.cat).map(l => l.tipo))].sort();
+  opcoes($('#f-tipo'), tipos, 'Todos', F.tipo);
+  const ufs = conta('uf');
+  $('#f-uf').innerHTML = '<option value="">Todos os estados</option>' + UFS.filter(u => ufs[u]).map(u => `<option value="${u}"${u === F.uf ? ' selected' : ''}>${u} (${ufs[u]})</option>`).join('');
+  if (F.uf && !ufs[F.uf]) $('#f-uf').insertAdjacentHTML('beforeend', `<option value="${F.uf}" selected>${F.uf} (0)</option>`);
+  const cidades = [...new Set(LOTES.filter(l => (!F.uf || l.uf === F.uf) && l.cidade).map(l => l.cidade))].sort((a, b) => a.localeCompare(b, 'pt'));
+  opcoes($('#f-cidade'), cidades, 'Todas', F.cidade);
+  opcoes($('#f-site'), [...new Set(LOTES.map(l => l.site))].sort(), 'Todos', F.site);
+  for (const [id, k] of [['de','de'],['ate','ate'],['min','min'],['max','max'],['desc','desc'],['mod','mod'],['ordem','ordem']]) $('#f-' + id).value = F[k];
+  $('#f-texto').value = F.texto;
+  document.querySelectorAll('#chips-data .chip').forEach(b => b.classList.toggle('on', b.dataset.dias === F.dias));
+}
+function hojeISO(somaDias = 0) { const d = new Date(); d.setDate(d.getDate() + somaDias); return d.toLocaleDateString('sv-SE'); }
+
+function filtrar() {
+  const termos = semAc(F.texto).split(/\s+/).filter(Boolean);
+  let de = F.de, ate = F.ate;
+  if (F.dias !== '') { de = hojeISO(0); ate = hojeISO(+F.dias); }
+  const min = F.min === '' ? null : +F.min, max = F.max === '' ? null : +F.max, dmin = F.desc === '' ? null : +F.desc;
+  let r = LOTES.filter(l => {
+    if (ABA === 'favoritos' && !FAV[l.link]) return false;
+    if (F.cat && l.categoria !== F.cat) return false;
+    if (F.tipo && l.tipo !== F.tipo) return false;
+    if (F.uf && l.uf !== F.uf) return false;
+    if (F.cidade && l.cidade !== F.cidade) return false;
+    if (F.site && l.site !== F.site) return false;
+    if (F.mod && l.modalidade !== F.mod) return false;
+    const dia = l.data ? l.data.slice(0, 10) : null;
+    if ((de || ate) && !dia) return false;
+    if (de && dia < de) return false;
+    if (ate && dia > ate) return false;
+    if (min != null && !(l.valor >= min)) return false;
+    if (max != null && !(l.valor <= max)) return false;
+    if (dmin != null && !(l.desconto >= dmin)) return false;
+    if (termos.length) { const h = semAc(l.titulo + ' ' + l.cidade + ' ' + l.texto + ' ' + l.site); if (!termos.every(t => h.includes(t))) return false; }
+    return true;
+  });
+  const fim = '9999';
+  const ord = {
+    data: (a, b) => (a.data || fim).localeCompare(b.data || fim),
+    menor: (a, b) => (a.valor ?? 1e15) - (b.valor ?? 1e15),
+    maior: (a, b) => (b.valor ?? -1) - (a.valor ?? -1),
+    desconto: (a, b) => (b.desconto ?? -1) - (a.desconto ?? -1),
+  }[F.ordem] || (() => 0);
+  return r.sort(ord);
+}
+
+// ---------- desenhar lotes ----------
+const ICONE = { 'Imóveis': '🏠', 'Veículos': '🚗', 'Outros': '📦' };
+function quando(iso) {
+  if (!iso) return { t: 'Data: ver no site', perto: false };
+  const d = new Date(iso.length === 10 ? iso + 'T12:00' : iso);
+  const dias = Math.round((new Date(iso.slice(0, 10) + 'T00:00') - new Date(hojeISO() + 'T00:00')) / 864e5);
+  const txt = d.toLocaleDateString('pt-BR') + (iso.length > 10 ? ' às ' + iso.slice(11, 16) : '');
+  const rel = dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : dias > 1 ? `em ${dias} dias` : 'já começou';
+  return { t: `📅 ${txt} · ${rel}`, perto: dias >= 0 && dias <= 2 };
+}
+function cartao(l) {
+  const q = quando(l.data);
+  const foto = l.foto ? `style="background-image:url('${esc(l.foto)}')"` : '';
+  return `<article class="lote">
+    <div class="foto" ${foto}>${l.foto ? '' : `<div class="sem">${ICONE[l.categoria] || '🔨'}</div>`}
+      <span class="tag">${esc(l.tipo)}</span>
+      ${l.desconto ? `<span class="desc">-${l.desconto}%</span>` : ''}
+      <button class="fav" data-fav="${esc(l.link)}" title="Favorito">${FAV[l.link] ? '⭐' : '☆'}</button>
+    </div>
+    <div class="corpo">
+      <div class="tit">${esc(l.titulo)}</div>
+      <div class="preco">${l.valor ? brl(l.valor) : '<span style="font-size:14px;color:var(--mut)">Valor: ver no site</span>'}${l.avaliacao ? `<s>${brl(l.avaliacao)}</s>` : ''}</div>
+      <div class="meta">
+        <span class="quando${q.perto ? ' perto' : ''}">${q.t}</span>
+        <span>📍 ${esc([l.cidade, l.uf].filter(Boolean).join(' / ') || 'Local: ver no site')}${l.modalidade ? ' · ' + l.modalidade : ''}</span>
+      </div>
+      <div class="rodape"><span>${esc(l.site)}</span><a href="${esc(l.link)}" target="_blank" rel="noopener">Abrir ↗</a></div>
+    </div>
+  </article>`;
+}
+function desenhar() {
+  guardar('filtros', F);
+  const r = filtrar();
+  const total = ABA === 'favoritos' ? Object.keys(FAV).length : LOTES.length;
+  $('#contagem').textContent = LOTES.length ? `${r.length} de ${total} lotes` : 'Ainda não há lotes. A primeira leitura demora uns minutos depois de instalar.';
+  $('#lista').innerHTML = r.slice(0, MOSTRAR).map(cartao).join('') ||
+    (LOTES.length ? `<div class="vazio">Nenhum lote com estes filtros.${F.uf ? `<br><button class="btn sm" onclick="F.uf='';montarFiltros();desenhar()">Ver todos os estados</button>` : ''}</div>` : '');
+  $('#bt-vermais').style.display = r.length > MOSTRAR ? '' : 'none';
+}
+
+// ---------- eventos ----------
+$('#bt-mais').onclick = () => $('#filtros').classList.toggle('aberto');
+let tempo;
+$('#f-texto').oninput = (e) => { clearTimeout(tempo); tempo = setTimeout(() => { F.texto = e.target.value; MOSTRAR = 60; desenhar(); }, 250); };
+for (const [id, k] of [['tipo','tipo'],['uf','uf'],['cidade','cidade'],['de','de'],['ate','ate'],['min','min'],['max','max'],['desc','desc'],['mod','mod'],['site','site'],['ordem','ordem']]) {
+  $('#f-' + id).onchange = (e) => {
+    F[k] = e.target.value; MOSTRAR = 60;
+    if (k === 'uf') F.cidade = '';
+    if (k === 'de' || k === 'ate') F.dias = '';
+    montarFiltros(); desenhar();
+  };
+}
+$('#chips-cat').onclick = (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; F.cat = b.dataset.cat; F.tipo = ''; MOSTRAR = 60; montarFiltros(); desenhar(); };
+$('#chips-data').onclick = (e) => { const b = e.target.closest('[data-dias]'); if (!b) return; F.dias = b.dataset.dias; F.de = F.ate = ''; MOSTRAR = 60; montarFiltros(); desenhar(); };
+$('#bt-limpar').onclick = () => { F = Object.assign({}, PADRAO, { uf: '' }); montarFiltros(); desenhar(); };
+$('#bt-vermais').onclick = () => { MOSTRAR += 60; desenhar(); };
+$('#lista').onclick = (e) => {
+  const b = e.target.closest('[data-fav]'); if (!b) return;
+  const k = b.dataset.fav;
+  if (FAV[k]) delete FAV[k]; else FAV[k] = Date.now();
+  guardar('favoritos', FAV);
+  b.textContent = FAV[k] ? '⭐' : '☆';
+  if (ABA === 'favoritos') desenhar();
+};
+document.querySelector('nav').onclick = (e) => {
+  const b = e.target.closest('[data-aba]'); if (!b) return;
+  ABA = b.dataset.aba;
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  $('#aba-lotes').classList.toggle('esc', ABA === 'sites');
+  $('#aba-sites').classList.toggle('esc', ABA !== 'sites');
+  if (ABA !== 'sites') { MOSTRAR = 60; desenhar(); }
+  window.scrollTo(0, 0);
+};
+
+// ---------- GitHub (guardar sites.json e pedir atualização) ----------
+function repoPadrao() {
+  const h = location.hostname;
+  if (h.endsWith('.github.io')) {
+    const dono = h.split('.')[0];
+    const repo = location.pathname.split('/').filter(Boolean)[0] || h;
+    return `${dono}/${repo}`;
+  }
+  return '';
+}
+let GH = ler('github', { repo: repoPadrao(), token: '' });
+if (!GH.repo) GH.repo = repoPadrao();
+$('#g-repo').value = GH.repo;
+$('#g-token').value = GH.token ? '••••••••' : '';
+function mensagem(id, txt, ok) { const m = $(id); m.textContent = txt; m.className = 'msg ' + (ok ? 'ok' : 'bad'); }
+async function api(caminho, opcoes = {}) {
+  if (!GH.token || !GH.repo) throw new Error('Falta a ligação ao GitHub (no fim desta página).');
+  const r = await fetch(`https://api.github.com/repos/${GH.repo}${caminho}`, {
+    ...opcoes,
+    headers: { Authorization: 'Bearer ' + GH.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+  });
+  if (r.status === 401) throw new Error('A chave do GitHub não é válida ou expirou.');
+  if (r.status === 404) throw new Error('Repositório não encontrado, ou a chave não tem acesso a ele.');
+  if (!r.ok) throw new Error('GitHub respondeu ' + r.status);
+  return r.status === 204 ? null : r.json();
+}
+const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+const deB64 = (s) => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+async function gravarSites(alterar, descricao) {
+  const f = await api('/contents/sites.json');
+  const lista = JSON.parse(deB64(f.content));
+  alterar(lista);
+  await api('/contents/sites.json', { method: 'PUT', body: JSON.stringify({ message: descricao, content: b64(JSON.stringify(lista, null, 2) + '\n'), sha: f.sha }) });
+  SITES = lista; desenharSites();
+}
+$('#bt-guardar-gh').onclick = async () => {
+  const repo = $('#g-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+  const tok = $('#g-token').value.trim();
+  GH = { repo, token: tok.startsWith('••') ? GH.token : tok };
+  guardar('github', GH);
+  try { await api(''); mensagem('#msg-gh', 'Ligado ao GitHub ✓', true); $('#g-token').value = '••••••••'; }
+  catch (e) { mensagem('#msg-gh', e.message, false); }
+};
+$('#bt-adicionar').onclick = async () => {
+  const nome = $('#n-nome').value.trim(), url = $('#n-url').value.trim(), uf = $('#n-uf').value;
+  if (!nome || !/^https?:\/\//.test(url)) return mensagem('#msg-sites', 'Escreva um nome e um link que comece por https://', false);
+  const b = $('#bt-adicionar'); b.disabled = true; b.textContent = 'A guardar…';
+  try {
+    await gravarSites(l => { const s = { nome, url, grupo: 'Adicionado por mim' }; if (uf) s.regiao = uf; if (url.includes('{pag}')) s.paginas = 5; l.push(s); }, 'Adicionar site: ' + nome);
+    $('#n-nome').value = $('#n-url').value = '';
+    mensagem('#msg-sites', `"${nome}" adicionado. Os lotes aparecem daqui a uns 5–10 minutos (depois puxe para atualizar a página).`, true);
+  } catch (e) { mensagem('#msg-sites', e.message, false); }
+  b.disabled = false; b.textContent = 'Adicionar';
+};
+$('#lista-sites').onclick = async (e) => {
+  const b = e.target.closest('[data-acao]'); if (!b) return;
+  const i = +b.dataset.i, s = SITES[i];
+  try {
+    if (b.dataset.acao === 'remover') {
+      if (!confirm(`Remover "${s.nome}" da lista?`)) return;
+      await gravarSites(l => l.splice(l.findIndex(x => x.url === s.url && x.nome === s.nome), 1), 'Remover site: ' + s.nome);
+      mensagem('#msg-sites', `"${s.nome}" removido.`, true);
+    } else {
+      await gravarSites(l => { const x = l.find(x => x.url === s.url && x.nome === s.nome); x.ativo = x.ativo === false ? true : false; }, 'Ligar/desligar site: ' + s.nome);
+    }
+  } catch (err) { mensagem('#msg-sites', err.message, false); }
+};
+$('#bt-atualizar').onclick = async () => {
+  try {
+    await api('/actions/workflows/atualizar.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
+    alert('Pedido enviado. A leitura dos sites demora uns 5–15 minutos; depois recarregue a página.');
+  } catch (e) {
+    if (confirm(e.message + '\n\nRecarregar só a página com os dados atuais?')) location.reload();
+  }
+};
+$('#n-uf').insertAdjacentHTML('beforeend', UFS.map(u => `<option>${u}</option>`).join(''));
+
+// ---------- desenhar sites ----------
+function desenharSites() {
+  const est = Object.fromEntries((ESTADO.sites || []).map(s => [s.nome, s]));
+  const porGrupo = {};
+  SITES.forEach((s, i) => (porGrupo[s.grupo || 'Outros'] = porGrupo[s.grupo || 'Outros'] || []).push([s, i]));
+  $('#lista-sites').innerHTML = Object.entries(porGrupo).map(([g, itens]) => `<div class="grupo">${esc(g)}</div>` + itens.map(([s, i]) => {
+    const e = est[s.nome];
+    let st = '<div class="st warn">Ainda não lido (aguarde a próxima atualização)</div>';
+    if (s.ativo === false) st = '<div class="st">Desligado</div>';
+    else if (e && e.lotes) st = `<div class="st ok">✓ ${e.lotes} lotes lidos</div>`;
+    else if (e && /bloque|anti-rob/i.test(e.erro || '')) st = `<div class="st bad">⛔ O site bloqueia leitura automática — abra-o diretamente${e.obs ? ' (' + esc(e.obs) + ')' : ''}</div>`;
+    else if (e) st = `<div class="st bad">⚠ ${esc(e.erro || 'sem lotes')}${e.obs ? ' — ' + esc(e.obs) : ''}</div>`;
+    const url = String(s.url).replace('{pag}', '1');
+    return `<div class="site">
+      <div class="info"><div class="nome">${esc(s.nome)}${s.regiao ? ' · ' + esc(s.regiao) : ''}</div>
+        <div class="url"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></div>${st}</div>
+      <button class="btn sm" data-acao="ligar" data-i="${i}">${s.ativo === false ? 'Ligar' : 'Desligar'}</button>
+      <button class="btn sm" data-acao="remover" data-i="${i}" title="Remover">✕</button>
+    </div>`;
+  }).join('')).join('');
+}
+
+carregar();
+</script>
+</body>
+</html>
