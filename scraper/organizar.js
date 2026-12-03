@@ -93,11 +93,15 @@ function local(texto, regiaoSite) {
   // "LAURO DE FREITAS - BAHIA"
   const up = T.toUpperCase();
   for (const [nome, uf] of Object.entries(ESTADOS)) {
+    if (nome === 'PARA') continue;
     const r = new RegExp(`([A-Z' ]{3,30})\\s*[-,/]\\s*${nome}\\b`);
     const mm = up.match(r);
     if (mm) return { cidade: titulo(mm[1].trim()), uf };
   }
-  for (const [nome, uf] of Object.entries(ESTADOS)) if (new RegExp(`\\b${nome}\\b`).test(up)) return { cidade: null, uf };
+  for (const [nome, uf] of Object.entries(ESTADOS)) {
+    // "PARA" sem acento é a palavra "para" (ex.: "aberto para lances"), não o estado
+    if (nome === 'PARA' ? /(^|[^\p{L}])PARÁ(?!\p{L})/u.test(texto.toUpperCase()) : new RegExp(`\\b${nome}\\b`).test(up)) return { cidade: null, uf };
+  }
   return { cidade: null, uf: regiaoSite && regiaoSite.length === 2 ? regiaoSite : null };
 }
 const PALAVRAS_TIPO = /(?<!\p{L})(apartamento|apto|casa|terreno|lote|im[óo]vel|sala|loja|galp[ãa]o|pr[ée]dio|fazenda|s[íi]tio|ch[áa]cara|[áa]rea|rural|comercial|residencial|caixa|leil[ãa]o|desocupado|ocupado)(?!\p{L})/giu;
