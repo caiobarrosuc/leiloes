@@ -69,6 +69,14 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
 .msg.ok{display:block;background:#e7f5ec;color:var(--ok)}.msg.bad{display:block;background:#fdecea;color:var(--bad)}
 .grupo{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:16px 2px 8px}
 .esc{display:none}
+.bloq{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.bloq h3{margin:0 0 4px;font-size:16px}
+.bloq .topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.bloq ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.bloq li a{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:14px}
+.bloq li a.visto{opacity:.5}
+.bloq li a .ck{width:20px;text-align:center}
+.aviso-bloq{background:#fff7ed;border:1px solid #fed7aa;color:var(--warn);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
 @media (max-width:600px){.foto{height:170px}.lotes{grid-template-columns:1fr}}
 </style>
 </head>
@@ -121,13 +129,20 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
         <label>&nbsp;<button class="btn" id="bt-limpar">Limpar filtros</button></label>
       </div>
     </div>
-    <div class="resumo"><span id="contagem">A carregar…</span></div>
+    <div class="resumo"><span id="contagem">A carregar…</span><button class="aviso-bloq" id="chip-bloq" style="display:none"></button></div>
     <div class="lotes" id="lista"></div>
     <div style="text-align:center;margin:16px"><button class="btn" id="bt-vermais" style="display:none">Ver mais</button></div>
   </section>
 
   <!-- ABA SITES -->
   <section id="aba-sites" class="esc">
+    <div class="bloq" id="caixa-bloq" style="display:none">
+      <div class="topo">
+        <div><h3>⛔ Sites para conferir à mão</h3><span class="nota" id="bloq-prog"></span></div>
+        <div style="display:flex;gap:6px"><button class="btn pri" id="bt-proximo">Abrir próximo</button><button class="btn sm" id="bt-zerar" title="Desmarcar todos">↺</button></div>
+      </div>
+      <ul id="lista-bloq"></ul>
+    </div>
     <div class="caixa">
       <h3>Adicionar site</h3>
       <div class="linha">
@@ -180,7 +195,7 @@ async function carregar() {
   ]);
   LOTES = d.lotes || []; ESTADO = e; SITES = s;
   $('#atualizado').textContent = d.atualizado ? 'atualizado ' + quandoFoi(d.atualizado) : 'ainda sem dados';
-  montarFiltros(); desenhar(); desenharSites();
+  montarFiltros(); desenhar(); desenharSites(); desenharBloq();
 }
 function quandoFoi(iso) {
   const min = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -353,7 +368,7 @@ async function gravarSites(alterar, descricao) {
   const lista = JSON.parse(deB64(f.content));
   alterar(lista);
   await api('/contents/sites.json', { method: 'PUT', body: JSON.stringify({ message: descricao, content: b64(JSON.stringify(lista, null, 2) + '\n'), sha: f.sha }) });
-  SITES = lista; desenharSites();
+  SITES = lista; desenharSites(); desenharBloq();
 }
 $('#bt-guardar-gh').onclick = async () => {
   const repo = $('#g-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
@@ -424,6 +439,35 @@ function desenharSites() {
     </div>`;
   }).join('')).join('');
 }
+
+// ---------- sites bloqueados: conferir à mão ----------
+const hojeChave = () => 'vistos-' + hojeISO();
+let VISTOS = ler(hojeChave(), {});
+function bloqueados() {
+  const est = Object.fromEntries((ESTADO.sites || []).map(s => [s.nome, s]));
+  return SITES.filter(s => s.ativo !== false && est[s.nome] && !est[s.nome].lotes && /bloque|anti-rob/i.test(est[s.nome].erro || ''))
+    .map(s => ({ nome: s.nome, url: String(s.url).replace('{pag}', '1') }));
+}
+function marcarVisto(url) { VISTOS[url] = 1; guardar(hojeChave(), VISTOS); desenharBloq(); }
+function desenharBloq() {
+  const b = bloqueados();
+  const feitos = b.filter(x => VISTOS[x.url]).length;
+  $('#caixa-bloq').style.display = b.length ? '' : 'none';
+  $('#chip-bloq').style.display = b.length ? '' : 'none';
+  $('#chip-bloq').textContent = feitos >= b.length ? `✓ Bloqueados conferidos hoje` : `⛔ ${b.length - feitos} sites para conferir à mão`;
+  $('#bloq-prog').textContent = feitos >= b.length ? 'Todos conferidos hoje ✓' : `${feitos} de ${b.length} conferidos hoje — cada clique abre um numa aba nova`;
+  $('#bt-proximo').textContent = feitos >= b.length ? 'Todos vistos ✓' : `Abrir próximo (${feitos + 1}/${b.length})`;
+  $('#bt-proximo').disabled = feitos >= b.length;
+  $('#lista-bloq').innerHTML = b.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" data-visto="${esc(x.url)}" class="${VISTOS[x.url] ? 'visto' : ''}"><span class="ck">${VISTOS[x.url] ? '✓' : '○'}</span>${esc(x.nome)}</a></li>`).join('');
+}
+$('#lista-bloq').onclick = (e) => { const a = e.target.closest('[data-visto]'); if (a) marcarVisto(a.dataset.visto); };
+$('#bt-proximo').onclick = () => {
+  const x = bloqueados().find(x => !VISTOS[x.url]); if (!x) return;
+  window.open(x.url, '_blank', 'noopener');
+  marcarVisto(x.url);
+};
+$('#bt-zerar').onclick = () => { VISTOS = {}; guardar(hojeChave(), VISTOS); desenharBloq(); };
+$('#chip-bloq').onclick = () => document.querySelector('nav [data-aba="sites"]').click();
 
 carregar();
 </script>
