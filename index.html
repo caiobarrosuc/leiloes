@@ -69,6 +69,11 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
 .msg.ok{display:block;background:#e7f5ec;color:var(--ok)}.msg.bad{display:block;background:#fdecea;color:var(--bad)}
 .grupo{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:16px 2px 8px}
 .esc{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pri);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:50;max-width:90vw;font-size:15px}
+.toast.bad{background:var(--bad)}
+.bm{display:inline-block;background:var(--gold);color:#1c1c1a;font-weight:700;border-radius:9px;padding:7px 12px;text-decoration:none;cursor:grab}
+.passos{margin:10px 0 0;padding-left:20px;font-size:14px}
+.passos li{margin:4px 0}
 .bloq{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .bloq h3{margin:0 0 4px;font-size:16px}
 .bloq .topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
@@ -144,6 +149,15 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
         <div style="display:flex;gap:6px"><button class="btn pri" id="bt-proximo">Abrir próximo</button><button class="btn sm" id="bt-zerar" title="Desmarcar todos">↺</button></div>
       </div>
       <ul id="lista-bloq"></ul>
+      <details style="margin-top:12px" id="bm-detalhes">
+        <summary style="cursor:pointer;font-weight:600">📥 Trazer os lotes destes sites para a app</summary>
+        <ol class="passos">
+          <li>Só uma vez: <b>arraste</b> este botão para a barra de Favoritos do Safari → <a class="bm" id="bm" href="#" onclick="alert('Não clique aqui: arraste este botão para a barra de Favoritos do Safari.');return false">📥 Enviar p/ Leilões</a></li>
+          <li>Abra o site (lista acima), passe a verificação "não sou um robô" ou faça login, e vá à página com a <b>lista de lotes</b>.</li>
+          <li>Clique em <b>📥 Enviar p/ Leilões</b> na barra de Favoritos. A app abre e os lotes entram junto com os outros.</li>
+        </ol>
+        <p class="nota">Se o site tiver várias páginas de lotes, repita em cada página — eles somam. Os lotes enviados assim ficam até o leilão passar (máx. 21 dias); com a chave do GitHub ligada, ficam visíveis para todos os que usam a app.</p>
+      </details>
     </div>
     <div class="caixa">
       <h3>Adicionar site</h3>
@@ -182,6 +196,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const brl = (v) => v == null ? '' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: v >= 1000 ? 0 : 2 });
 const semAc = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+let MANUAIS_REMOTO = {};
 let LOTES = [], ESTADO = { sites: [] }, SITES = [], ABA = 'lotes', MOSTRAR = 60;
 let FAV = ler('favoritos', {});
 const PADRAO = { texto: '', cat: '', tipo: '', uf: 'BA', cidade: '', de: '', ate: '', min: '', max: '', desc: '', mod: '', praca: '', site: '', ordem: 'data', dias: '' };
@@ -194,8 +209,11 @@ async function carregar() {
     fetch('data/leiloes.json?' + t).then(r => r.json()).catch(() => ({ lotes: [] })),
     fetch('data/estado.json?' + t).then(r => r.json()).catch(() => ({ sites: [] })),
     fetch('sites.json?' + t).then(r => r.json()).catch(() => []),
-  ]);
-  LOTES = d.lotes || []; ESTADO = e; SITES = s;
+    fetch('data/manuais.json?' + t).then(r => r.json()).catch(() => ({ sites: {} })),
+  ]).then(r => { MANUAIS_REMOTO = (r[3] && r[3].sites) || {}; return r; });
+  ESTADO = e; SITES = s;
+  const vistos = new Set();
+  LOTES = [...lotesManuais(), ...(d.lotes || [])].filter(l => !vistos.has(l.link) && vistos.add(l.link));
   $('#atualizado').textContent = d.atualizado ? 'atualizado ' + quandoFoi(d.atualizado) : 'ainda sem dados';
   montarFiltros(); desenhar(); desenharSites(); desenharBloq();
 }
@@ -292,7 +310,7 @@ function cartao(l) {
         ${l.encerramento && l.encerramento !== l.data ? `<span>🏁 Encerra: ${new Date(l.encerramento.length === 10 ? l.encerramento + 'T12:00' : l.encerramento).toLocaleDateString('pt-BR')}</span>` : ''}
         <span>📍 ${esc([l.cidade, l.uf].filter(Boolean).join(' / ') || 'Local: ver no site')}${l.modalidade ? ' · ' + l.modalidade : ''}</span>
       </div>
-      <div class="rodape"><span>${esc(l.site)}</span><a href="${esc(l.link)}" target="_blank" rel="noopener">Abrir ↗</a></div>
+      <div class="rodape"><span>${esc(l.site)}${l.manual ? ' · 📥' : ''}</span><a href="${esc(l.link)}" target="_blank" rel="noopener">Abrir ↗</a></div>
     </div>
   </article>`;
 }
@@ -475,7 +493,94 @@ $('#bt-proximo').onclick = () => {
 $('#bt-zerar').onclick = () => { VISTOS = {}; guardar(hojeChave(), VISTOS); desenharBloq(); };
 $('#chip-bloq').onclick = () => document.querySelector('nav [data-aba="sites"]').click();
 
-carregar();
+// ---------- lotes enviados à mão pelo botão dos Favoritos ----------
+let MANUAIS = ler('manuais', {}); // host -> { site, url, quando, lotes }
+const MAX_DIAS_MANUAL = 21;
+function lotesManuais() {
+  const juntos = Object.assign({}, MANUAIS_REMOTO);
+  for (const [h, v] of Object.entries(MANUAIS)) if (!juntos[h] || juntos[h].quando < v.quando) juntos[h] = v;
+  const ontem = hojeISO(-1), limite = Date.now() - MAX_DIAS_MANUAL * 864e5;
+  const out = [];
+  for (const v of Object.values(juntos)) {
+    if (new Date(v.quando).getTime() < limite) continue;
+    for (const l of v.lotes || []) if (!l.data || l.data.slice(0, 10) >= ontem) out.push(Object.assign({}, l, { manual: true }));
+  }
+  return out;
+}
+let ORG = null;
+async function organizador() {
+  if (!ORG) {
+    const src = await fetch('scraper/organizar.js?' + Date.now()).then(r => r.text());
+    const mod = { exports: {} };
+    new Function('module', src)(mod);
+    ORG = mod.exports;
+  }
+  return ORG;
+}
+function toast(txt, mau) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (mau ? ' bad' : ''); t.textContent = txt;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 7000);
+}
+async function gravarManuais(host, entrada) {
+  if (!GH.token || !GH.repo) return false;
+  const cab = { Authorization: 'Bearer ' + GH.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  const url = `https://api.github.com/repos/${GH.repo}/contents/data/manuais.json`;
+  for (let tentativa = 0; tentativa < 2; tentativa++) {
+    const r = await fetch(url, { headers: cab });
+    let dados = { sites: {} }, sha;
+    if (r.ok) { const f = await r.json(); sha = f.sha; try { dados = JSON.parse(deB64(f.content)); } catch {} }
+    dados.sites = dados.sites || {};
+    dados.sites[host] = entrada;
+    const limite = Date.now() - MAX_DIAS_MANUAL * 864e5;
+    for (const h of Object.keys(dados.sites)) if (new Date(dados.sites[h].quando).getTime() < limite) delete dados.sites[h];
+    const w = await fetch(url, { method: 'PUT', headers: cab, body: JSON.stringify({ message: 'Lotes enviados à mão: ' + entrada.site, content: b64(JSON.stringify(dados) + '\n'), sha }) });
+    if (w.ok) return true;
+    if (w.status !== 409 && w.status !== 422) return false;
+  }
+  return false;
+}
+async function receber(m) {
+  await PRONTO;
+  const O = await organizador();
+  const host = String(m.host || '').replace(/^www\./, '');
+  const site = SITES.find(s => { try { return new URL(String(s.url).replace('{pag}', '1')).hostname.replace(/^www\./, '') === host; } catch { return false; } });
+  const nome = site ? site.nome : (String(m.titulo || host).split(/[|\-–]/)[0].trim() || host).slice(0, 60);
+  const novos = O.organizar(m.lotes || [], { nome, regiao: site && site.regiao });
+  if (!novos.length) return toast('Nenhum lote com valor ou data encontrado nessa página. Abra a página com a lista de lotes e tente de novo.', true);
+  const ant = MANUAIS[host];
+  const recente = ant && Date.now() - new Date(ant.quando) < 6 * 3600e3; // várias páginas seguidas somam
+  const vistos = new Set();
+  const lotes = [...novos, ...(recente ? ant.lotes : [])].filter(l => !vistos.has(l.link) && vistos.add(l.link));
+  MANUAIS[host] = { site: nome, url: m.url, quando: new Date().toISOString(), lotes };
+  guardar('manuais', MANUAIS);
+  let partilhado = false;
+  try { partilhado = await gravarManuais(host, MANUAIS[host]); } catch {}
+  history.replaceState(null, '', location.pathname);
+  await carregar();
+  toast(`📥 ${novos.length} lotes de ${nome} adicionados${recente && ant ? ` (total ${lotes.length})` : ''}` + (partilhado ? ' — visíveis para todos.' : GH.token ? ' — só neste aparelho (não consegui gravar no GitHub).' : ' — só neste aparelho (ligue a chave do GitHub para partilhar).'));
+}
+const RECEBIDOS = new Set();
+window.addEventListener('message', (e) => {
+  const m = e.data;
+  if (!m || m.tipo !== 'lotes-manuais') return;
+  try { e.source.postMessage('lotes-ok', '*'); } catch {}
+  if (RECEBIDOS.has(m.id)) return;
+  RECEBIDOS.add(m.id);
+  receber(m);
+});
+// monta o botão dos Favoritos a partir do extrator
+(async () => {
+  try {
+    let ext = await fetch('scraper/extrator.js?' + Date.now()).then(r => r.text());
+    ext = ext.replace(/^\s*\/\/.*$/gm, '').replace(/if \(typeof module[\s\S]*$/, '').replace(/\s*\n\s*/g, ' ');
+    const app = location.origin + location.pathname;
+    const codigo = `(function(){${ext} var L=extrairLotes(); if(!L.length){alert('Leilões: nenhum lote encontrado nesta página. Abra a página com a lista de lotes e tente de novo.');return;} var w=window.open(${JSON.stringify(app + '#receber')},'leiloes_receber'); if(!w){alert('Leilões: o navegador bloqueou a janela. Permita pop-ups e tente de novo.');return;} var d={tipo:'lotes-manuais',id:Date.now()+'-'+Math.random(),url:location.href,host:location.hostname,titulo:document.title,lotes:L}; var n=0,t=setInterval(function(){try{w.postMessage(d,'*')}catch(e){} if(++n>60)clearInterval(t)},500); window.addEventListener('message',function(e){if(e.data==='lotes-ok')clearInterval(t)});})();`;
+    $('#bm').href = 'javascript:' + encodeURIComponent(codigo);
+  } catch {}
+})();
+
+const PRONTO = carregar();
 </script>
 </body>
 </html>
