@@ -1,21 +1,116 @@
 [
-  { "nome": "Leilão Imóvel (BA)", "url": "https://www.leilaoimovel.com.br/leilao-de-imoveis/ba?pag={pag}", "paginas": 15, "regiao": "BA", "grupo": "Portal" },
-  { "nome": "Mega Leilões (imóveis BA)", "url": "https://www.megaleiloes.com.br/imoveis/ba", "regiao": "BA", "grupo": "Portal" },
-  { "nome": "Mega Leilões (destaques)", "url": "https://www.megaleiloes.com.br/", "grupo": "Portal" },
-  { "nome": "Portal Zuk (BA)", "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba", "regiao": "BA", "grupo": "Portal" },
-  { "nome": "Sodré Santoro", "url": "https://www.sodresantoro.com.br/imoveis", "grupo": "Portal" },
-  { "nome": "Zukerman", "url": "https://www.zukerman.com.br/", "grupo": "Portal" },
-  { "nome": "Frazão Leilões", "url": "https://www.frazaoleiloes.com.br/", "grupo": "Portal" },
-  { "nome": "Superbid", "url": "https://www.superbid.net/", "grupo": "Portal" },
-  { "nome": "Leilões Judiciais Bahia", "url": "https://www.leiloesjudiciaisbahia.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "Hasta Leilões (Maurício Inácio)", "url": "https://www.hastaleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "Cravo Leilões (Viriato Cravo)", "url": "https://www.cravoleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "RJ Leilões", "url": "https://www.rjleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "Pátio Rocha Leilões (Ivana Rocha)", "url": "https://www.patiorochaleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "KC Leilões (Feira de Santana)", "url": "https://www.kcleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "Daniel Garcia Leilões", "url": "https://www.danielgarcialeiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "Leffa Leilões", "url": "https://www.leffaleiloes.com.br/", "grupo": "Leiloeiro BA" },
-  { "nome": "Oscar Leilões", "url": "https://www.oscarleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "Águia Leilões (Feira de Santana)", "url": "https://www.aguialeiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" },
-  { "nome": "CCJ Leilões", "url": "https://www.ccjleiloes.com.br/", "regiao": "BA", "grupo": "Leiloeiro BA" }
+  {
+    "nome": "Leilão Imóvel (BA)",
+    "url": "https://www.leilaoimovel.com.br/leilao-de-imoveis/ba?pag={pag}",
+    "paginas": 15,
+    "regiao": "BA",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Mega Leilões (imóveis BA)",
+    "url": "https://www.megaleiloes.com.br/imoveis/ba",
+    "regiao": "BA",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Mega Leilões (destaques)",
+    "url": "https://www.megaleiloes.com.br/",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Portal Zuk (BA)",
+    "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba",
+    "regiao": "BA",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Sodré Santoro",
+    "url": "https://www.sodresantoro.com.br/imoveis",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Zukerman",
+    "url": "https://www.zukerman.com.br/",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Frazão Leilões",
+    "url": "https://www.frazaoleiloes.com.br/",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Superbid",
+    "url": "https://www.superbid.net/",
+    "grupo": "Portal"
+  },
+  {
+    "nome": "Leilões Judiciais Bahia",
+    "url": "https://www.leiloesjudiciaisbahia.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Hasta Leilões (Maurício Inácio)",
+    "url": "https://www.hastaleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Cravo Leilões (Viriato Cravo)",
+    "url": "https://www.cravoleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "RJ Leilões",
+    "url": "https://www.rjleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Pátio Rocha Leilões (Ivana Rocha)",
+    "url": "https://www.patiorochaleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "KC Leilões (Feira de Santana)",
+    "url": "https://www.kcleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Daniel Garcia Leilões",
+    "url": "https://www.danielgarcialeiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Leffa Leilões",
+    "url": "https://www.leffaleiloes.com.br/",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Oscar Leilões",
+    "url": "https://www.oscarleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Águia Leilões (Feira de Santana)",
+    "url": "https://www.aguialeiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "CCJ Leilões",
+    "url": "https://www.ccjleiloes.com.br/",
+    "regiao": "BA",
+    "grupo": "Leiloeiro BA"
+  },
+  {
+    "nome": "Hasta leiloes",
+    "url": "https://www.hastaleiloes.com.br",
+    "grupo": "Adicionado por mim"
+  }
 ]
