@@ -148,7 +148,7 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
       <p class="nota">Só é preciso uma vez, neste aparelho, para poder adicionar/remover sites e usar o botão ↻. A chave fica guardada só neste navegador.</p>
       <div class="linha">
         <input id="g-repo" placeholder="utilizador/repositório">
-        <input id="g-token" type="password" placeholder="Chave (token) do GitHub">
+        <input id="g-token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" name="gh-chave-leiloes" placeholder="Cole aqui a chave (começa por github_pat_)">
         <button class="btn" id="bt-guardar-gh">Guardar</button>
       </div>
       <div class="msg" id="msg-gh"></div>
@@ -332,7 +332,8 @@ function repoPadrao() {
 let GH = ler('github', { repo: repoPadrao(), token: '' });
 if (!GH.repo) GH.repo = repoPadrao();
 $('#g-repo').value = GH.repo;
-$('#g-token').value = GH.token ? '••••••••' : '';
+$('#g-token').value = '';
+if (GH.token) $('#g-token').placeholder = 'Chave guardada ✓ (cole outra só se quiser trocar)';
 function mensagem(id, txt, ok) { const m = $(id); m.textContent = txt; m.className = 'msg ' + (ok ? 'ok' : 'bad'); }
 async function api(caminho, opcoes = {}) {
   if (!GH.token || !GH.repo) throw new Error('Falta a ligação ao GitHub (no fim desta página).');
@@ -357,10 +358,16 @@ async function gravarSites(alterar, descricao) {
 $('#bt-guardar-gh').onclick = async () => {
   const repo = $('#g-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
   const tok = $('#g-token').value.trim();
-  GH = { repo, token: tok.startsWith('••') ? GH.token : tok };
-  guardar('github', GH);
-  try { await api(''); mensagem('#msg-gh', 'Ligado ao GitHub ✓', true); $('#g-token').value = '••••••••'; }
-  catch (e) { mensagem('#msg-gh', e.message, false); }
+  if (!tok && !GH.token) return mensagem('#msg-gh', 'Cole primeiro a chave do GitHub (começa por github_pat_). Veja como criar no LEIA-ME.', false);
+  if (tok && !/^(github_pat_|ghp_)/.test(tok)) return mensagem('#msg-gh', 'Isto não parece uma chave do GitHub — deve começar por github_pat_. Se o navegador preencheu uma senha sozinho, apague e cole a chave.', false);
+  const antigo = GH;
+  GH = { repo, token: tok || GH.token };
+  try {
+    await api('');
+    guardar('github', GH);
+    $('#g-token').value = ''; $('#g-token').placeholder = 'Chave guardada ✓ (cole outra só se quiser trocar)';
+    mensagem('#msg-gh', 'Ligado ao GitHub ✓ Já pode adicionar sites e usar o botão ↻.', true);
+  } catch (e) { GH = antigo; mensagem('#msg-gh', e.message, false); }
 };
 $('#bt-adicionar').onclick = async () => {
   const nome = $('#n-nome').value.trim(), url = $('#n-url').value.trim(), uf = $('#n-uf').value;
