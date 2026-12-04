@@ -123,6 +123,31 @@ function modalidade(texto) {
   return null;
 }
 
+// Praça (1º/2º leilão) e data de encerramento.
+// Procura "1ª Praça: 25/11/2026", "2º Leilão 11/12/2026", "2º Ciclo: 03/12/2026", "1º Encerramento: ..."
+function pracas(texto, datas) {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const re = /\b([1-4])\s*[ºªo°]?\s*(?:pra[çc]a|leil[ãa]o|ciclo|encerramento|data)\b[^0-9]{0,25}(?:R\$\s?[\d.,]+[^0-9]{0,10})?(\d{1,2})\/(\d{1,2})\/(\d{2,4})/gi;
+  const p = {};
+  let m;
+  while ((m = re.exec(texto))) {
+    let ano = +m[4]; if (ano < 100) ano += 2000;
+    const d = `${ano}-${m[3].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+    if (!p[m[1]]) p[m[1]] = d;
+  }
+  const ns = Object.keys(p).map(Number).sort();
+  const t = semAcento(texto).toLowerCase();
+  let praca = null;
+  if (ns.length) {
+    const atual = ns.find(n => p[n] >= hoje);
+    praca = atual || ns[ns.length - 1];
+  } else if (/pra[cç]a unica|leilao unico|unica pra[cç]a/.test(t)) praca = 1;
+  // encerramento = a última data do lote (fim da última praça / do leilão)
+  const ord = [...new Set(datas)].sort();
+  const encerramento = ord.length ? ord[ord.length - 1] : null;
+  return { praca, pracas: ns.length > 1 ? ns.length : (praca ? 1 : null), encerramento };
+}
+
 function organizar(brutos, site) {
   const out = [];
   for (const b of brutos) {
@@ -140,6 +165,7 @@ function organizar(brutos, site) {
       foto: b.foto || null,
       ...valores(texto),
       ...quando,
+      ...pracas(texto, b.datas),
       ...local(tit + ' ' + texto, site.regiao),
       categoria, tipo,
       modalidade: modalidade(texto),

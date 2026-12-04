@@ -118,12 +118,14 @@ input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding
         <label>Valor mín. (R$)<input id="f-min" type="number" inputmode="numeric" min="0" step="1000"></label>
         <label>Valor máx. (R$)<input id="f-max" type="number" inputmode="numeric" min="0" step="1000"></label>
         <label>Desconto mín. (%)<input id="f-desc" type="number" inputmode="numeric" min="0" max="99"></label>
+        <label>Praça<select id="f-praca"><option value="">Todas</option><option value="1">1ª praça (1º leilão)</option><option value="2">2ª praça em diante (mais barato)</option></select></label>
         <label>Modalidade<select id="f-mod"><option value="">Todas</option><option>Judicial</option><option>Extrajudicial</option><option>Venda direta</option></select></label>
         <label>Site<select id="f-site"></select></label>
         <label>Ordenar<select id="f-ordem">
-          <option value="data">Data mais próxima</option>
-          <option value="menor">Menor valor</option>
-          <option value="maior">Maior valor</option>
+          <option value="data">Próximo leilão (data mais próxima)</option>
+          <option value="encerramento">Encerramento mais próximo</option>
+          <option value="menor">Valor: menor para maior</option>
+          <option value="maior">Valor: maior para menor</option>
           <option value="desconto">Maior desconto</option>
         </select></label>
         <label>&nbsp;<button class="btn" id="bt-limpar">Limpar filtros</button></label>
@@ -182,7 +184,7 @@ const semAc = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerC
 
 let LOTES = [], ESTADO = { sites: [] }, SITES = [], ABA = 'lotes', MOSTRAR = 60;
 let FAV = ler('favoritos', {});
-const PADRAO = { texto: '', cat: '', tipo: '', uf: 'BA', cidade: '', de: '', ate: '', min: '', max: '', desc: '', mod: '', site: '', ordem: 'data', dias: '' };
+const PADRAO = { texto: '', cat: '', tipo: '', uf: 'BA', cidade: '', de: '', ate: '', min: '', max: '', desc: '', mod: '', praca: '', site: '', ordem: 'data', dias: '' };
 let F = Object.assign({}, PADRAO, ler('filtros', {}));
 
 // ---------- dados ----------
@@ -221,7 +223,7 @@ function montarFiltros() {
   const cidades = [...new Set(LOTES.filter(l => (!F.uf || l.uf === F.uf) && l.cidade).map(l => l.cidade))].sort((a, b) => a.localeCompare(b, 'pt'));
   opcoes($('#f-cidade'), cidades, 'Todas', F.cidade);
   opcoes($('#f-site'), [...new Set(LOTES.map(l => l.site))].sort(), 'Todos', F.site);
-  for (const [id, k] of [['de','de'],['ate','ate'],['min','min'],['max','max'],['desc','desc'],['mod','mod'],['ordem','ordem']]) $('#f-' + id).value = F[k];
+  for (const [id, k] of [['de','de'],['ate','ate'],['min','min'],['max','max'],['desc','desc'],['mod','mod'],['praca','praca'],['ordem','ordem']]) $('#f-' + id).value = F[k];
   $('#f-texto').value = F.texto;
   document.querySelectorAll('#chips-data .chip').forEach(b => b.classList.toggle('on', b.dataset.dias === F.dias));
 }
@@ -240,6 +242,8 @@ function filtrar() {
     if (F.cidade && l.cidade !== F.cidade) return false;
     if (F.site && l.site !== F.site) return false;
     if (F.mod && l.modalidade !== F.mod) return false;
+    if (F.praca === '1' && l.praca !== 1) return false;
+    if (F.praca === '2' && !(l.praca >= 2)) return false;
     const dia = l.data ? l.data.slice(0, 10) : null;
     if ((de || ate) && !dia) return false;
     if (de && dia < de) return false;
@@ -253,6 +257,7 @@ function filtrar() {
   const fim = '9999';
   const ord = {
     data: (a, b) => (a.data || fim).localeCompare(b.data || fim),
+    encerramento: (a, b) => (a.encerramento || a.data || fim).localeCompare(b.encerramento || b.data || fim),
     menor: (a, b) => (a.valor ?? 1e15) - (b.valor ?? 1e15),
     maior: (a, b) => (b.valor ?? -1) - (a.valor ?? -1),
     desconto: (a, b) => (b.desconto ?? -1) - (a.desconto ?? -1),
@@ -283,7 +288,8 @@ function cartao(l) {
       <div class="tit">${esc(l.titulo)}</div>
       <div class="preco">${l.valor ? brl(l.valor) : '<span style="font-size:14px;color:var(--mut)">Valor: ver no site</span>'}${l.avaliacao ? `<s>${brl(l.avaliacao)}</s>` : ''}</div>
       <div class="meta">
-        <span class="quando${q.perto ? ' perto' : ''}">${q.t}</span>
+        <span class="quando${q.perto ? ' perto' : ''}">${q.t}${l.praca ? ` · <b>${l.praca}ª praça</b>` : ''}</span>
+        ${l.encerramento && l.encerramento !== l.data ? `<span>🏁 Encerra: ${new Date(l.encerramento.length === 10 ? l.encerramento + 'T12:00' : l.encerramento).toLocaleDateString('pt-BR')}</span>` : ''}
         <span>📍 ${esc([l.cidade, l.uf].filter(Boolean).join(' / ') || 'Local: ver no site')}${l.modalidade ? ' · ' + l.modalidade : ''}</span>
       </div>
       <div class="rodape"><span>${esc(l.site)}</span><a href="${esc(l.link)}" target="_blank" rel="noopener">Abrir ↗</a></div>
@@ -304,7 +310,7 @@ function desenhar() {
 $('#bt-mais').onclick = () => $('#filtros').classList.toggle('aberto');
 let tempo;
 $('#f-texto').oninput = (e) => { clearTimeout(tempo); tempo = setTimeout(() => { F.texto = e.target.value; MOSTRAR = 60; desenhar(); }, 250); };
-for (const [id, k] of [['tipo','tipo'],['uf','uf'],['cidade','cidade'],['de','de'],['ate','ate'],['min','min'],['max','max'],['desc','desc'],['mod','mod'],['site','site'],['ordem','ordem']]) {
+for (const [id, k] of [['tipo','tipo'],['uf','uf'],['cidade','cidade'],['de','de'],['ate','ate'],['min','min'],['max','max'],['desc','desc'],['mod','mod'],['praca','praca'],['site','site'],['ordem','ordem']]) {
   $('#f-' + id).onchange = (e) => {
     F[k] = e.target.value; MOSTRAR = 60;
     if (k === 'uf') F.cidade = '';
