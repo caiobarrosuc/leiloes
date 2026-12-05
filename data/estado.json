@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-05T07:43:14.033Z",
+ "atualizado": "2026-12-05T20:28:24.267Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
@@ -55,23 +55,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 34
-  },
-  {
-   "nome": "Frazão Leilões",
-   "url": "https://www.frazaoleiloes.com.br/",
-   "lotes": 38,
-   "erro": null,
-   "obs": null,
-   "segundos": 9
-  },
-  {
-   "nome": "Leilões Judiciais Bahia",
-   "url": "https://www.leiloesjudiciaisbahia.com.br/",
-   "lotes": 56,
-   "erro": null,
-   "obs": null,
-   "segundos": 7
+   "segundos": 30
   },
   {
    "nome": "Hasta Leilões (Maurício Inácio)",
@@ -80,6 +64,14 @@
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 2
+  },
+  {
+   "nome": "Frazão Leilões",
+   "url": "https://www.frazaoleiloes.com.br/",
+   "lotes": 38,
+   "erro": null,
+   "obs": null,
+   "segundos": 9
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -95,7 +87,15 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
+  },
+  {
+   "nome": "Leilões Judiciais Bahia",
+   "url": "https://www.leiloesjudiciaisbahia.com.br/",
+   "lotes": 56,
+   "erro": null,
+   "obs": null,
+   "segundos": 8
   },
   {
    "nome": "KC Leilões (Feira de Santana)",
@@ -103,7 +103,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Leffa Leilões",
@@ -114,12 +114,28 @@
    "segundos": 1
   },
   {
+   "nome": "Pátio Rocha Leilões (Ivana Rocha)",
+   "url": "https://www.patiorochaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 10
+  },
+  {
+   "nome": "Oscar Leilões",
+   "url": "https://www.oscarleiloes.com.br/",
+   "lotes": 0,
+   "erro": "Nenhum lote encontrado nesta página",
+   "obs": null,
+   "segundos": 7
+  },
+  {
    "nome": "Daniel Garcia Leilões",
    "url": "https://www.danielgarcialeiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 10
   },
   {
    "nome": "Águia Leilões (Feira de Santana)",
@@ -135,23 +151,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
-  },
-  {
-   "nome": "Oscar Leilões",
-   "url": "https://www.oscarleiloes.com.br/",
-   "lotes": 0,
-   "erro": "Nenhum lote encontrado nesta página",
-   "obs": null,
-   "segundos": 6
-  },
-  {
-   "nome": "Pátio Rocha Leilões (Ivana Rocha)",
-   "url": "https://www.patiorochaleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 12
+   "segundos": 3
   },
   {
    "nome": "Hasta leiloes",
@@ -159,7 +159,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Nordeste Leilões",
