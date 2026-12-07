@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-06T20:29:54.362Z",
+ "atualizado": "2026-12-07T08:04:11.413Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
@@ -7,7 +7,7 @@
    "lotes": 20,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Mega Leilões (destaques)",
@@ -31,7 +31,7 @@
    "lotes": 173,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Sodré Santoro",
@@ -39,7 +39,7 @@
    "lotes": 37,
    "erro": null,
    "obs": null,
-   "segundos": 17
+   "segundos": 18
   },
   {
    "nome": "Superbid",
@@ -47,15 +47,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
-  },
-  {
-   "nome": "Frazão Leilões",
-   "url": "https://www.frazaoleiloes.com.br/",
-   "lotes": 36,
-   "erro": null,
-   "obs": null,
-   "segundos": 10
+   "segundos": 4
   },
   {
    "nome": "Leilão Imóvel (BA)",
@@ -63,15 +55,23 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 36
+   "segundos": 34
   },
   {
-   "nome": "Leilões Judiciais Bahia",
-   "url": "https://www.leiloesjudiciaisbahia.com.br/",
-   "lotes": 56,
+   "nome": "Hasta Leilões (Maurício Inácio)",
+   "url": "https://www.hastaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 2
+  },
+  {
+   "nome": "Frazão Leilões",
+   "url": "https://www.frazaoleiloes.com.br/",
+   "lotes": 37,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 11
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -82,14 +82,6 @@
    "segundos": 2
   },
   {
-   "nome": "Hasta Leilões (Maurício Inácio)",
-   "url": "https://www.hastaleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 3
-  },
-  {
    "nome": "RJ Leilões",
    "url": "https://www.rjleiloes.com.br/",
    "lotes": 0,
@@ -98,20 +90,20 @@
    "segundos": 3
   },
   {
+   "nome": "Leilões Judiciais Bahia",
+   "url": "https://www.leiloesjudiciaisbahia.com.br/",
+   "lotes": 56,
+   "erro": null,
+   "obs": null,
+   "segundos": 9
+  },
+  {
    "nome": "Pátio Rocha Leilões (Ivana Rocha)",
    "url": "https://www.patiorochaleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
-  },
-  {
-   "nome": "KC Leilões (Feira de Santana)",
-   "url": "https://www.kcleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Leffa Leilões",
@@ -122,16 +114,16 @@
    "segundos": 1
   },
   {
-   "nome": "Daniel Garcia Leilões",
-   "url": "https://www.danielgarcialeiloes.com.br/",
+   "nome": "KC Leilões (Feira de Santana)",
+   "url": "https://www.kcleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 3
   },
   {
-   "nome": "Águia Leilões (Feira de Santana)",
-   "url": "https://www.aguialeiloes.com.br/",
+   "nome": "Daniel Garcia Leilões",
+   "url": "https://www.danielgarcialeiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
@@ -151,7 +143,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Oscar Leilões",
@@ -159,7 +151,15 @@
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": null,
-   "segundos": 7
+   "segundos": 8
+  },
+  {
+   "nome": "Águia Leilões (Feira de Santana)",
+   "url": "https://www.aguialeiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 12
   },
   {
    "nome": "Nordeste Leilões",
@@ -167,7 +167,7 @@
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   }
  ]
 }
