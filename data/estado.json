@@ -1,10 +1,10 @@
 {
- "atualizado": "2026-12-15T13:55:18.621Z",
+ "atualizado": "2026-12-16T08:32:35.555Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
    "url": "https://www.megaleiloes.com.br/imoveis/ba",
-   "lotes": 12,
+   "lotes": 15,
    "erro": null,
    "obs": null,
    "segundos": 9
@@ -12,7 +12,7 @@
   {
    "nome": "Mega Leilões (destaques)",
    "url": "https://www.megaleiloes.com.br/",
-   "lotes": 106,
+   "lotes": 108,
    "erro": null,
    "obs": null,
    "segundos": 9
@@ -20,10 +20,10 @@
   {
    "nome": "Portal Zuk (BA)",
    "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba",
-   "lotes": 29,
+   "lotes": 25,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Sodré Santoro",
@@ -36,7 +36,7 @@
   {
    "nome": "Zukerman",
    "url": "https://www.zukerman.com.br/",
-   "lotes": 97,
+   "lotes": 104,
    "erro": null,
    "obs": null,
    "segundos": 8
@@ -47,23 +47,15 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 3
   },
   {
    "nome": "Frazão Leilões",
    "url": "https://www.frazaoleiloes.com.br/",
-   "lotes": 41,
+   "lotes": 33,
    "erro": null,
    "obs": null,
    "segundos": 9
-  },
-  {
-   "nome": "Leilões Judiciais Bahia",
-   "url": "https://www.leiloesjudiciaisbahia.com.br/",
-   "lotes": 50,
-   "erro": null,
-   "obs": null,
-   "segundos": 7
   },
   {
    "nome": "Leilão Imóvel (BA)",
@@ -71,7 +63,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 35
+   "segundos": 34
   },
   {
    "nome": "Hasta Leilões (Maurício Inácio)",
@@ -79,7 +71,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -87,7 +79,15 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 4
+   "segundos": 3
+  },
+  {
+   "nome": "Leilões Judiciais Bahia",
+   "url": "https://www.leiloesjudiciaisbahia.com.br/",
+   "lotes": 48,
+   "erro": null,
+   "obs": null,
+   "segundos": 9
   },
   {
    "nome": "RJ Leilões",
@@ -95,7 +95,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 4
+   "segundos": 2
   },
   {
    "nome": "KC Leilões (Feira de Santana)",
@@ -103,7 +103,15 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 4
+   "segundos": 3
+  },
+  {
+   "nome": "Daniel Garcia Leilões",
+   "url": "https://www.danielgarcialeiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 3
   },
   {
    "nome": "Leffa Leilões",
@@ -114,14 +122,6 @@
    "segundos": 1
   },
   {
-   "nome": "Daniel Garcia Leilões",
-   "url": "https://www.danielgarcialeiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 4
-  },
-  {
    "nome": "Águia Leilões (Feira de Santana)",
    "url": "https://www.aguialeiloes.com.br/",
    "lotes": 0,
@@ -130,12 +130,12 @@
    "segundos": 2
   },
   {
-   "nome": "Pátio Rocha Leilões (Ivana Rocha)",
-   "url": "https://www.patiorochaleiloes.com.br/",
+   "nome": "CCJ Leilões",
+   "url": "https://www.ccjleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 11
+   "segundos": 2
   },
   {
    "nome": "Hasta leiloes",
@@ -151,7 +151,15 @@
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": null,
-   "segundos": 8
+   "segundos": 7
+  },
+  {
+   "nome": "Pátio Rocha Leilões (Ivana Rocha)",
+   "url": "https://www.patiorochaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 12
   },
   {
    "nome": "Nordeste Leilões",
@@ -160,14 +168,6 @@
    "erro": null,
    "obs": null,
    "segundos": 8
-  },
-  {
-   "nome": "CCJ Leilões",
-   "url": "https://www.ccjleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 12
   }
  ]
 }
