@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T05:49:25.397Z",
+ "atualizado": "2026-12-17T12:59:46.814Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
@@ -7,7 +7,7 @@
    "lotes": 10,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Mega Leilões (destaques)",
@@ -15,20 +15,20 @@
    "lotes": 106,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 10
   },
   {
    "nome": "Portal Zuk (BA)",
    "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba",
-   "lotes": 20,
+   "lotes": 21,
    "erro": null,
    "obs": null,
-   "segundos": 9
+   "segundos": 10
   },
   {
    "nome": "Sodré Santoro",
    "url": "https://www.sodresantoro.com.br/imoveis",
-   "lotes": 19,
+   "lotes": 38,
    "erro": null,
    "obs": null,
    "segundos": 16
@@ -36,7 +36,7 @@
   {
    "nome": "Zukerman",
    "url": "https://www.zukerman.com.br/",
-   "lotes": 109,
+   "lotes": 108,
    "erro": null,
    "obs": null,
    "segundos": 8
@@ -44,22 +44,6 @@
   {
    "nome": "Superbid",
    "url": "https://www.superbid.net/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 3
-  },
-  {
-   "nome": "Frazão Leilões",
-   "url": "https://www.frazaoleiloes.com.br/",
-   "lotes": 23,
-   "erro": null,
-   "obs": null,
-   "segundos": 8
-  },
-  {
-   "nome": "Hasta Leilões (Maurício Inácio)",
-   "url": "https://www.hastaleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
@@ -74,6 +58,14 @@
    "segundos": 35
   },
   {
+   "nome": "Frazão Leilões",
+   "url": "https://www.frazaoleiloes.com.br/",
+   "lotes": 23,
+   "erro": null,
+   "obs": null,
+   "segundos": 10
+  },
+  {
    "nome": "Leilões Judiciais Bahia",
    "url": "https://www.leiloesjudiciaisbahia.com.br/",
    "lotes": 48,
@@ -82,16 +74,16 @@
    "segundos": 8
   },
   {
-   "nome": "Cravo Leilões (Viriato Cravo)",
-   "url": "https://www.cravoleiloes.com.br/",
+   "nome": "Hasta Leilões (Maurício Inácio)",
+   "url": "https://www.hastaleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 3
   },
   {
-   "nome": "RJ Leilões",
-   "url": "https://www.rjleiloes.com.br/",
+   "nome": "Cravo Leilões (Viriato Cravo)",
+   "url": "https://www.cravoleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
@@ -106,6 +98,14 @@
    "segundos": 3
   },
   {
+   "nome": "Daniel Garcia Leilões",
+   "url": "https://www.danielgarcialeiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 3
+  },
+  {
    "nome": "Leffa Leilões",
    "url": "https://www.leffaleiloes.com.br/",
    "lotes": 0,
@@ -114,20 +114,36 @@
    "segundos": 1
   },
   {
+   "nome": "RJ Leilões",
+   "url": "https://www.rjleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 12
+  },
+  {
    "nome": "KC Leilões (Feira de Santana)",
    "url": "https://www.kcleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 12
   },
   {
-   "nome": "Daniel Garcia Leilões",
-   "url": "https://www.danielgarcialeiloes.com.br/",
+   "nome": "Oscar Leilões",
+   "url": "https://www.oscarleiloes.com.br/",
+   "lotes": 0,
+   "erro": "Nenhum lote encontrado nesta página",
+   "obs": null,
+   "segundos": 7
+  },
+  {
+   "nome": "Águia Leilões (Feira de Santana)",
+   "url": "https://www.aguialeiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 3
   },
   {
    "nome": "CCJ Leilões",
@@ -138,28 +154,12 @@
    "segundos": 2
   },
   {
-   "nome": "Oscar Leilões",
-   "url": "https://www.oscarleiloes.com.br/",
-   "lotes": 0,
-   "erro": "Nenhum lote encontrado nesta página",
-   "obs": null,
-   "segundos": 6
-  },
-  {
    "nome": "Hasta leiloes",
    "url": "https://www.hastaleiloes.com.br",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
-  },
-  {
-   "nome": "Águia Leilões (Feira de Santana)",
-   "url": "https://www.aguialeiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 12
+   "segundos": 2
   },
   {
    "nome": "Nordeste Leilões",
