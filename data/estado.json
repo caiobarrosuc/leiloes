@@ -1,18 +1,18 @@
 {
- "atualizado": "2026-12-22T13:58:17.983Z",
+ "atualizado": "2026-12-22T23:04:19.756Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
    "url": "https://www.megaleiloes.com.br/imoveis/ba",
-   "lotes": 11,
+   "lotes": 12,
    "erro": null,
    "obs": null,
-   "segundos": 9
+   "segundos": 8
   },
   {
    "nome": "Mega Leilões (destaques)",
    "url": "https://www.megaleiloes.com.br/",
-   "lotes": 99,
+   "lotes": 101,
    "erro": null,
    "obs": null,
    "segundos": 9
@@ -20,7 +20,7 @@
   {
    "nome": "Portal Zuk (BA)",
    "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba",
-   "lotes": 17,
+   "lotes": 18,
    "erro": null,
    "obs": null,
    "segundos": 9
@@ -55,15 +55,15 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 33
+   "segundos": 32
   },
   {
-   "nome": "Hasta Leilões (Maurício Inácio)",
-   "url": "https://www.hastaleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "nome": "Frazão Leilões",
+   "url": "https://www.frazaoleiloes.com.br/",
+   "lotes": 27,
+   "erro": null,
    "obs": null,
-   "segundos": 2
+   "segundos": 9
   },
   {
    "nome": "Leilões Judiciais Bahia",
@@ -71,7 +71,7 @@
    "lotes": 46,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 7
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -82,12 +82,12 @@
    "segundos": 2
   },
   {
-   "nome": "Frazão Leilões",
-   "url": "https://www.frazaoleiloes.com.br/",
-   "lotes": 27,
-   "erro": null,
+   "nome": "Hasta Leilões (Maurício Inácio)",
+   "url": "https://www.hastaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 12
+   "segundos": 3
   },
   {
    "nome": "RJ Leilões",
@@ -95,7 +95,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 3
   },
   {
    "nome": "Pátio Rocha Leilões (Ivana Rocha)",
@@ -103,15 +103,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
-  },
-  {
-   "nome": "Leffa Leilões",
-   "url": "https://www.leffaleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 1
+   "segundos": 3
   },
   {
    "nome": "KC Leilões (Feira de Santana)",
@@ -122,12 +114,20 @@
    "segundos": 3
   },
   {
+   "nome": "Leffa Leilões",
+   "url": "https://www.leffaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 1
+  },
+  {
    "nome": "Daniel Garcia Leilões",
    "url": "https://www.danielgarcialeiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 3
   },
   {
    "nome": "Águia Leilões (Feira de Santana)",
@@ -135,7 +135,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 3
   },
   {
    "nome": "CCJ Leilões",
@@ -146,20 +146,12 @@
    "segundos": 3
   },
   {
-   "nome": "Hasta leiloes",
-   "url": "https://www.hastaleiloes.com.br",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 2
-  },
-  {
    "nome": "Oscar Leilões",
    "url": "https://www.oscarleiloes.com.br/",
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": null,
-   "segundos": 7
+   "segundos": 6
   },
   {
    "nome": "Nordeste Leilões",
@@ -167,7 +159,15 @@
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": "mostrando lotes da leitura anterior",
-   "segundos": 8
+   "segundos": 7
+  },
+  {
+   "nome": "Hasta leiloes",
+   "url": "https://www.hastaleiloes.com.br",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 9
   }
  ]
 }
