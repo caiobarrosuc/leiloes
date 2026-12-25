@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T05:57:55.053Z",
+ "atualizado": "2026-12-25T13:43:30.618Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
@@ -7,7 +7,7 @@
    "lotes": 18,
    "erro": null,
    "obs": null,
-   "segundos": 10
+   "segundos": 8
   },
   {
    "nome": "Mega Leilões (destaques)",
@@ -15,7 +15,7 @@
    "lotes": 101,
    "erro": null,
    "obs": null,
-   "segundos": 11
+   "segundos": 9
   },
   {
    "nome": "Portal Zuk (BA)",
@@ -26,20 +26,20 @@
    "segundos": 9
   },
   {
-   "nome": "Sodré Santoro",
-   "url": "https://www.sodresantoro.com.br/imoveis",
-   "lotes": 38,
-   "erro": null,
-   "obs": null,
-   "segundos": 16
-  },
-  {
    "nome": "Zukerman",
    "url": "https://www.zukerman.com.br/",
    "lotes": 69,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
+  },
+  {
+   "nome": "Sodré Santoro",
+   "url": "https://www.sodresantoro.com.br/imoveis",
+   "lotes": 19,
+   "erro": null,
+   "obs": null,
+   "segundos": 17
   },
   {
    "nome": "Superbid",
@@ -48,14 +48,6 @@
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 3
-  },
-  {
-   "nome": "Leilão Imóvel (BA)",
-   "url": "https://www.leilaoimovel.com.br/leilao-de-imoveis/ba?pag=1",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 37
   },
   {
    "nome": "Frazão Leilões",
@@ -71,7 +63,7 @@
    "lotes": 46,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Hasta Leilões (Maurício Inácio)",
@@ -80,6 +72,14 @@
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 3
+  },
+  {
+   "nome": "Leilão Imóvel (BA)",
+   "url": "https://www.leilaoimovel.com.br/leilao-de-imoveis/ba?pag=1",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 41
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -103,6 +103,14 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
+   "segundos": 3
+  },
+  {
+   "nome": "KC Leilões (Feira de Santana)",
+   "url": "https://www.kcleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
    "segundos": 4
   },
   {
@@ -112,14 +120,6 @@
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 1
-  },
-  {
-   "nome": "KC Leilões (Feira de Santana)",
-   "url": "https://www.kcleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 4
   },
   {
    "nome": "Daniel Garcia Leilões",
@@ -159,7 +159,7 @@
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": null,
-   "segundos": 8
+   "segundos": 7
   },
   {
    "nome": "Nordeste Leilões",
