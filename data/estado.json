@@ -1,18 +1,18 @@
 {
- "atualizado": "2026-12-25T22:52:23.665Z",
+ "atualizado": "2026-12-26T05:51:09.210Z",
  "sites": [
   {
-   "nome": "Mega Leilões (imóveis BA)",
-   "url": "https://www.megaleiloes.com.br/imoveis/ba",
-   "lotes": 18,
+   "nome": "Mega Leilões (destaques)",
+   "url": "https://www.megaleiloes.com.br/",
+   "lotes": 101,
    "erro": null,
    "obs": null,
    "segundos": 8
   },
   {
-   "nome": "Mega Leilões (destaques)",
-   "url": "https://www.megaleiloes.com.br/",
-   "lotes": 101,
+   "nome": "Mega Leilões (imóveis BA)",
+   "url": "https://www.megaleiloes.com.br/imoveis/ba",
+   "lotes": 18,
    "erro": null,
    "obs": null,
    "segundos": 9
@@ -23,7 +23,7 @@
    "lotes": 19,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Zukerman",
@@ -31,7 +31,7 @@
    "lotes": 69,
    "erro": null,
    "obs": null,
-   "segundos": 7
+   "segundos": 8
   },
   {
    "nome": "Sodré Santoro",
@@ -39,7 +39,7 @@
    "lotes": 38,
    "erro": null,
    "obs": null,
-   "segundos": 17
+   "segundos": 16
   },
   {
    "nome": "Superbid",
@@ -48,6 +48,14 @@
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
    "segundos": 2
+  },
+  {
+   "nome": "Leilão Imóvel (BA)",
+   "url": "https://www.leilaoimovel.com.br/leilao-de-imoveis/ba?pag=1",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 32
   },
   {
    "nome": "Frazão Leilões",
@@ -63,15 +71,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
-  },
-  {
-   "nome": "Leilões Judiciais Bahia",
-   "url": "https://www.leiloesjudiciaisbahia.com.br/",
-   "lotes": 46,
-   "erro": null,
-   "obs": null,
-   "segundos": 7
+   "segundos": 2
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -79,7 +79,15 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
+  },
+  {
+   "nome": "Leilões Judiciais Bahia",
+   "url": "https://www.leiloesjudiciaisbahia.com.br/",
+   "lotes": 46,
+   "erro": null,
+   "obs": null,
+   "segundos": 8
   },
   {
    "nome": "RJ Leilões",
@@ -87,19 +95,19 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
-  },
-  {
-   "nome": "Leilão Imóvel (BA)",
-   "url": "https://www.leilaoimovel.com.br/leilao-de-imoveis/ba?pag=1",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 39
+   "segundos": 2
   },
   {
    "nome": "Pátio Rocha Leilões (Ivana Rocha)",
    "url": "https://www.patiorochaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 2
+  },
+  {
+   "nome": "KC Leilões (Feira de Santana)",
+   "url": "https://www.kcleiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
@@ -122,12 +130,12 @@
    "segundos": 3
   },
   {
-   "nome": "KC Leilões (Feira de Santana)",
-   "url": "https://www.kcleiloes.com.br/",
+   "nome": "Águia Leilões (Feira de Santana)",
+   "url": "https://www.aguialeiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 4
+   "segundos": 2
   },
   {
    "nome": "CCJ Leilões",
@@ -143,7 +151,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 2
+   "segundos": 3
   },
   {
    "nome": "Oscar Leilões",
@@ -154,20 +162,12 @@
    "segundos": 7
   },
   {
-   "nome": "Águia Leilões (Feira de Santana)",
-   "url": "https://www.aguialeiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 13
-  },
-  {
    "nome": "Nordeste Leilões",
    "url": "https://www.nordesteleiloes.com.br/home",
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": "mostrando lotes da leitura anterior",
-   "segundos": 7
+   "segundos": 8
   }
  ]
 }
