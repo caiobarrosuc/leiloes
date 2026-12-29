@@ -1,34 +1,34 @@
 {
- "atualizado": "2026-12-29T07:02:57.273Z",
+ "atualizado": "2026-12-29T19:56:54.007Z",
  "sites": [
   {
    "nome": "Mega Leilões (imóveis BA)",
    "url": "https://www.megaleiloes.com.br/imoveis/ba",
-   "lotes": 27,
-   "erro": null,
-   "obs": null,
-   "segundos": 8
-  },
-  {
-   "nome": "Mega Leilões (destaques)",
-   "url": "https://www.megaleiloes.com.br/",
-   "lotes": 103,
+   "lotes": 26,
    "erro": null,
    "obs": null,
    "segundos": 10
   },
   {
-   "nome": "Portal Zuk (BA)",
-   "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba",
-   "lotes": 21,
+   "nome": "Mega Leilões (destaques)",
+   "url": "https://www.megaleiloes.com.br/",
+   "lotes": 105,
    "erro": null,
    "obs": null,
-   "segundos": 9
+   "segundos": 11
+  },
+  {
+   "nome": "Portal Zuk (BA)",
+   "url": "https://www.portalzuk.com.br/leilao-de-imoveis/u/todos-imoveis/ba",
+   "lotes": 18,
+   "erro": null,
+   "obs": null,
+   "segundos": 7
   },
   {
    "nome": "Zukerman",
    "url": "https://www.zukerman.com.br/",
-   "lotes": 103,
+   "lotes": 156,
    "erro": null,
    "obs": null,
    "segundos": 8
@@ -39,7 +39,7 @@
    "lotes": 38,
    "erro": null,
    "obs": null,
-   "segundos": 17
+   "segundos": 16
   },
   {
    "nome": "Superbid",
@@ -47,7 +47,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Frazão Leilões",
@@ -55,7 +55,7 @@
    "lotes": 31,
    "erro": null,
    "obs": null,
-   "segundos": 8
+   "segundos": 9
   },
   {
    "nome": "Hasta Leilões (Maurício Inácio)",
@@ -63,7 +63,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
   },
   {
    "nome": "Leilões Judiciais Bahia",
@@ -79,7 +79,7 @@
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 37
+   "segundos": 38
   },
   {
    "nome": "Cravo Leilões (Viriato Cravo)",
@@ -98,6 +98,22 @@
    "segundos": 3
   },
   {
+   "nome": "Pátio Rocha Leilões (Ivana Rocha)",
+   "url": "https://www.patiorochaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 3
+  },
+  {
+   "nome": "Leffa Leilões",
+   "url": "https://www.leffaleiloes.com.br/",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 1
+  },
+  {
    "nome": "KC Leilões (Feira de Santana)",
    "url": "https://www.kcleiloes.com.br/",
    "lotes": 0,
@@ -114,20 +130,20 @@
    "segundos": 3
   },
   {
-   "nome": "Leffa Leilões",
-   "url": "https://www.leffaleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 1
-  },
-  {
    "nome": "Águia Leilões (Feira de Santana)",
    "url": "https://www.aguialeiloes.com.br/",
    "lotes": 0,
    "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
    "obs": null,
-   "segundos": 3
+   "segundos": 2
+  },
+  {
+   "nome": "Hasta leiloes",
+   "url": "https://www.hastaleiloes.com.br",
+   "lotes": 0,
+   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
+   "obs": null,
+   "segundos": 2
   },
   {
    "nome": "Oscar Leilões",
@@ -138,28 +154,12 @@
    "segundos": 6
   },
   {
-   "nome": "Pátio Rocha Leilões (Ivana Rocha)",
-   "url": "https://www.patiorochaleiloes.com.br/",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 12
-  },
-  {
    "nome": "Nordeste Leilões",
    "url": "https://www.nordesteleiloes.com.br/home",
    "lotes": 0,
    "erro": "Nenhum lote encontrado nesta página",
    "obs": "mostrando lotes da leitura anterior",
-   "segundos": 8
-  },
-  {
-   "nome": "Hasta leiloes",
-   "url": "https://www.hastaleiloes.com.br",
-   "lotes": 0,
-   "erro": "O site bloqueou a leitura automática (proteção anti-robô)",
-   "obs": null,
-   "segundos": 9
+   "segundos": 7
   },
   {
    "nome": "CCJ Leilões",
